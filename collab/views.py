@@ -10,6 +10,7 @@ from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.permissions import AllowAny, IsAdminUser, IsAuthenticated
 from rest_framework.response import Response
+from rest_framework import status
 
 from .models import (
     AuditLog,
@@ -416,6 +417,26 @@ class CommentViewSet(viewsets.ModelViewSet):
         document = serializer.validated_data["document"]
         require_role(self.request.user, document.workspace, ANY_MEMBER)
         serializer.save(author=self.request.user)
+
+    
+    @action(detail=True, methods=["post"])
+    def reply(self, request, pk=None):
+        parent = self.get_object()
+
+        data = request.data.copy()
+        data["document"] = str(parent.document_id)
+        data["parent"] = str(parent.pk)
+
+        serializer = self.get_serializer(data=data)
+        serializer.is_valid(raise_exception=True)
+
+        self.perform_create(serializer)
+
+        return Response(
+            serializer.data,
+            status=status.HTTP_201_CREATED
+        )
+
 
 
 # ---------------------------------------------------------------------- tags
