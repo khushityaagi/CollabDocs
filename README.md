@@ -1,90 +1,484 @@
-# CollabDocs - Collaborative Document Platform API
+﻿# CollabDocs - Collaborative Document Platform API
 
-API-only backend (Django + Django REST Framework + PostgreSQL) for workspaces, role-based
-membership, versioned documents, threaded comments, tags and audit logs.
+API-only backend built with Django, Django REST Framework and PostgreSQL for workspaces, role-based membership, versioned documents, threaded comments, tags and audit logs.
 
-**Demo video:** <paste your Loom / Google Drive link here>
+**GitHub Repository:** https://github.com/khushityaagi/CollabDocs
 
-## Setup
+**Demo Video:** Add your Loom / Google Drive link here.
+
+---
+
+## 1. Setup and Installation
+
+### Step 1: Clone the repository
 
 ```bash
-git clone <your-repo-url> && cd collabdocs
-python -m venv venv && source venv/bin/activate        # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-
-# create the database (PostgreSQL must be running)
-createdb collabdocs                                    # or: psql -U postgres -c "CREATE DATABASE collabdocs;"
-
-cp .env.example .env                                   # then edit .env with your DB password + a SECRET_KEY
-python manage.py migrate                               # applies all migrations from scratch
-python manage.py runserver                             # http://127.0.0.1:8000/api/
-python manage.py test collab                           # optional: 23 tests
+git clone https://github.com/khushityaagi/CollabDocs.git
+cd CollabDocs
 ```
 
-Environment variables (see `.env.example`): `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`, `DB_ENGINE`,
-`DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`. `.env` is git-ignored.
+### Step 2: Create and activate a virtual environment
 
-## Authentication
-HTTP Basic auth (username + password) - in Postman use *Authorization -> Basic Auth*.
-Registering (`POST /api/users/`) is public. The Postman collection sets auth for you.
+**Windows PowerShell:**
 
-## Endpoints (17 required + a few extras)
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-| # | Method & path | Notes |
-|---|---|---|
-| 1 | `POST /api/users/` | register (public) |
-| 2 | `GET /api/users/{id}/` | |
-| 3 | `POST /api/workspaces/` | atomic: workspace + admin member + audit log |
-| 4 | `GET /api/workspaces/` | filters: `is_active`, `search`, `created_after`, `created_before`; annotated member count |
-| 5 | `GET /api/workspaces/{id}/` | |
-| 6 | `POST /api/workspaces/{id}/members/` | 409 on duplicate (IntegrityError), 404 unknown user |
-| 7 | `GET /api/workspaces/{id}/stats/` | aggregation: doc counts by status, members by role, top authors |
-| 8 | `POST /api/documents/` | atomic: document + version 1 + audit log |
-| 9 | `GET /api/documents/` | filters: `workspace`, `status` (csv -> `__in`), `tag`, `title` (`icontains`), `q` (Q-object OR), `created_after/before`, `updated_after/before` |
-| 10 | `GET /api/documents/{id}/` | |
-| 11 | `PUT /api/documents/{id}/` | atomic: update + new version + audit log |
-| 12 | `GET /api/documents/{id}/versions/` | `?version_number__gte=` |
-| 13 | `GET /api/documents/{id}/summary/` | aggregation: versions, comments, unique commenters, tags |
-| 14 | `POST /api/comments/` | `parent` for threaded replies |
-| 15 | `GET /api/comments/` | `document`, `author`, `top_level=true`, `parent`, `search`, dates |
-| 16 | `POST /api/documents/{id}/tags/` | body `{"tags": ["a","b"]}` -> get_or_create + `doc.tags.add()` |
-| 17 | `GET /api/audit-logs/` | `model_name`, `action` (csv), `object_id`, `actor`, `workspace`, dates |
+**Linux/macOS:**
 
-Extras: `PATCH/DELETE` on most resources (workspace delete = soft delete via `is_active`),
-`GET /workspaces/{id}/members/`, `GET /tags/`, `GET /documents/{id}/tags/`.
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
 
-## Roles (WorkspaceMember.role)
-| Action | admin | editor | viewer |
-|---|:-:|:-:|:-:|
-| Read workspace / documents / comments | yes | yes | yes |
-| Comment | yes | yes | yes |
-| Create / update documents, add tags | yes | yes | no |
-| Delete documents, edit / delete workspace, add members | yes | no | no |
+### Step 3: Install dependencies
 
-Non-members get **404** on workspace/document/comment lookups (they can't even see they exist).
+```bash
+pip install -r requirements.txt
+```
 
-## Error format
-Every error is `{"error": "<message>", "details": {...}, "status_code": <n>}` with 400 / 401 / 403 / 404 / 409.
+### Step 4: Configure PostgreSQL
 
-## Where the brief's requirements live
-| Requirement | File |
+Make sure PostgreSQL is running.
+
+Create a PostgreSQL database using the database name specified in `.env.example`.
+
+Copy the example environment file.
+
+**Windows PowerShell:**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+**Linux/macOS:**
+
+```bash
+cp .env.example .env
+```
+
+Open `.env` and configure your PostgreSQL credentials and a secure Django `SECRET_KEY`.
+
+### Step 5: Apply database migrations
+
+```bash
+python manage.py migrate
+```
+
+### Step 6: Start the development server
+
+```bash
+python manage.py runserver
+```
+
+**API Base URL:** `http://127.0.0.1:8000/api/`
+
+### Step 7: Run automated tests
+
+```bash
+python manage.py test
+```
+
+The project includes 23 automated tests.
+
+### Environment Variables
+
+Configure the following variables in `.env`:
+
+| Variable | Description |
 |---|---|
-| 8 models, UUID PKs, TextChoices, `UniqueConstraint`, M2M, self-FK | `collab/models.py` |
-| Request logging middleware | `collab/middleware.py` (registered in `config/settings.py`) |
-| `post_save` signal -> AuditLog (`_state.adding`) | `collab/signals.py`, connected in `collab/apps.py::ready()` |
-| `transaction.atomic()` for workspace+member, document+version, audit | `collab/views.py`, `collab/serializers.py` |
-| `SerializerMethodField` x4, custom validation x5 | `collab/serializers.py` |
-| `select_related`, `Q`, `Count`/`Max`/`aggregate`/`annotate`, `values_list` | `collab/views.py`, `collab/permissions.py` |
-| IntegrityError -> 409, DoesNotExist -> 404 | `collab/views.py`, `collab/exceptions.py` |
+| `SECRET_KEY` | Django secret key |
+| `DEBUG` | Debug mode |
+| `ALLOWED_HOSTS` | Allowed host names |
+| `DB_ENGINE` | Database engine |
+| `DB_NAME` | PostgreSQL database name |
+| `DB_USER` | PostgreSQL username |
+| `DB_PASSWORD` | PostgreSQL password |
+| `DB_HOST` | Database host |
+| `DB_PORT` | Database port |
 
-## Demo helpers (for the video)
-* **Rollback demo** - with `DEBUG=True`, add header `X-Simulate-Failure: true` to `POST /api/workspaces/`
-  or `PUT /api/documents/{id}/`. The writes happen, then an exception fires *before* the atomic block commits.
-  You get a 500 and nothing is saved (no workspace/member/audit row; no new version).
-  The header is ignored when `DEBUG=False`. Both requests are in the Postman collection, labelled `DEMO`.
-* **Middleware logs** - watch the `runserver` terminal: `[REQUEST] PUT    /api/documents/<id>/ -> 200 (12.34 ms)`.
+The `.env` file is excluded from Git using `.gitignore`. Never commit real database credentials or secret keys.
 
-## Postman
-Import `CollabDocs.postman_collection.json`. Run the folders top-to-bottom
-(Users -> Workspaces -> Documents -> Comments -> Tags -> Audit Logs); ids are stored in collection variables
-by test scripts. Change `baseUrl` if your server is not on port 8000.
+---
+
+## 2. Authentication
+
+The API uses HTTP Basic Authentication (username and password).
+
+In Postman, configure:
+
+**Authorization → Basic Auth**
+
+User registration (`POST /api/users/`) is public.
+
+The provided Postman collection has collection-level authentication configured.
+
+---
+
+## 3. API Endpoints
+
+The project implements 17 required API endpoints, along with additional functionality.
+
+| # | Method | Endpoint | Description |
+|---|---|---|---|
+| 1 | POST | `/api/users/` | Register a user (public) |
+| 2 | GET | `/api/users/{id}/` | Retrieve user details |
+| 3 | POST | `/api/workspaces/` | Create workspace with admin membership and audit log atomically |
+| 4 | GET | `/api/workspaces/` | List workspaces with filters and annotated member count |
+| 5 | GET | `/api/workspaces/{id}/` | Retrieve workspace details |
+| 6 | POST | `/api/workspaces/{id}/members/` | Add workspace member; 409 on duplicate and 404 for unknown user |
+| 7 | GET | `/api/workspaces/{id}/stats/` | Aggregation: document counts by status, members by role and top authors |
+| 8 | POST | `/api/documents/` | Create document with version 1 and audit log atomically |
+| 9 | GET | `/api/documents/` | List documents with filters and search |
+| 10 | GET | `/api/documents/{id}/` | Retrieve document details |
+| 11 | PUT | `/api/documents/{id}/` | Update document with new version and audit log atomically |
+| 12 | GET | `/api/documents/{id}/versions/` | Retrieve document version history |
+| 13 | GET | `/api/documents/{id}/summary/` | Aggregation: versions, comments, unique commenters and tags |
+| 14 | POST | `/api/comments/` | Create comments and threaded replies |
+| 15 | GET | `/api/comments/` | List comments with filters |
+| 16 | POST | `/api/documents/{id}/tags/` | Add tags to a document |
+| 17 | GET | `/api/audit-logs/` | Retrieve audit logs with filters |
+
+### Filtering and Search
+
+**Workspace filters:**
+- `is_active`
+- `search`
+- `created_after`
+- `created_before`
+
+**Document filters:**
+- `workspace`
+- `status` (CSV values using `__in`)
+- `tag`
+- `title` (`icontains`)
+- `q` (Q-object OR search)
+- `created_after`
+- `created_before`
+- `updated_after`
+- `updated_before`
+
+**Comment filters:**
+- `document`
+- `author`
+- `top_level=true`
+- `parent`
+- `search`
+- Date filters
+
+**Audit log filters:**
+- `model_name`
+- `action` (CSV values)
+- `object_id`
+- `actor`
+- `workspace`
+- Date filters
+
+### Additional Endpoints
+
+- PATCH and DELETE on supported resources.
+- Workspace deletion uses soft deletion through `is_active`.
+- `GET /api/workspaces/{id}/members/`
+- `GET /api/tags/`
+- `GET /api/documents/{id}/tags/`
+
+---
+
+## 4. Role-Based Access Control
+
+The project implements three workspace roles:
+
+- **Admin**
+- **Editor**
+- **Viewer**
+
+| Action | Admin | Editor | Viewer |
+|---|:---:|:---:|:---:|
+| Read workspace, documents and comments | Yes | Yes | Yes |
+| Create comments | Yes | Yes | Yes |
+| Create and update documents | Yes | Yes | No |
+| Add tags | Yes | Yes | No |
+| Delete documents | Yes | No | No |
+| Edit or delete workspace | Yes | No | No |
+| Add workspace members | Yes | No | No |
+
+Non-members receive **404 Not Found** for workspace, document and comment lookups to prevent disclosure of resources they cannot access.
+
+---
+
+## 5. Error Response Format
+
+API errors follow this structure:
+
+```json
+{
+  "error": "<message>",
+  "details": {},
+  "status_code": 400
+}
+```
+
+Supported HTTP error codes:
+
+| Status Code | Meaning |
+|---|---|
+| 400 | Bad Request |
+| 401 | Unauthorized |
+| 403 | Forbidden |
+| 404 | Not Found |
+| 409 | Conflict |
+
+---
+
+## 6. Database Models and Architecture
+
+The application contains eight database models:
+
+1. User
+2. Workspace
+3. WorkspaceMember
+4. Document
+5. DocumentVersion
+6. Comment
+7. Tag
+8. AuditLog
+
+### Important Database Features
+
+- UUID primary keys for all eight models.
+- `TextChoices` for document status, workspace member roles and other enumerated fields.
+- `UniqueConstraint` for workspace membership.
+- Many-to-many relationship between documents and tags.
+- Self-referencing foreign key for threaded comments.
+- Document version history.
+- Audit log records for document creation and updates.
+
+---
+
+## 7. Important Backend Implementations
+
+| Requirement | Implementation |
+|---|---|
+| Database models and relationships | `collab/models.py` |
+| UUID primary keys and constraints | `collab/models.py` |
+| Request logging middleware | `collab/middleware.py` |
+| Middleware registration | `config/settings.py` |
+| Post-save signals | `collab/signals.py` |
+| Signal registration through `ready()` | `collab/apps.py` |
+| Atomic database transactions | `collab/views.py`, `collab/serializers.py` |
+| SerializerMethodFields and custom validation | `collab/serializers.py` |
+| Role-based permissions | `collab/permissions.py` |
+| Query optimization and aggregation | `collab/views.py` |
+| Error handling | `collab/exceptions.py` |
+
+### Query Optimization
+
+The project uses:
+
+- `select_related()`
+- `prefetch_related()`
+- `Q` objects
+- `Count()`
+- `Max()`
+- `aggregate()`
+- `annotate()`
+- `values_list()`
+
+These techniques help reduce unnecessary database queries and support efficient filtering and aggregation.
+
+---
+
+## 8. Transaction Management
+
+The project uses Django's `transaction.atomic()` to maintain database consistency.
+
+Important transactional operations include:
+
+1. Workspace creation and automatic admin membership.
+2. Document creation and version creation.
+3. Document updates and version history.
+4. Audit log creation as part of the relevant atomic operation.
+
+If an operation fails, the transaction is rolled back so incomplete changes are not committed.
+
+Duplicate workspace membership is handled using `IntegrityError` and returns HTTP 409 Conflict.
+
+Missing resources are handled with HTTP 404 Not Found.
+
+---
+
+## 9. Demo Helpers
+
+These features can be demonstrated in the project video.
+
+### Transaction Rollback Demonstration
+
+With `DEBUG=True`, add the following request header:
+
+```text
+X-Simulate-Failure: true
+```
+
+Use it with either:
+
+- `POST /api/workspaces/`
+- `PUT /api/documents/{id}/`
+
+The application performs database writes and then raises a simulated exception before the atomic transaction commits.
+
+**Expected result:**
+
+- HTTP 500 response.
+- Workspace creation is rolled back.
+- Workspace membership creation is rolled back.
+- Audit log creation is rolled back.
+- Failed document updates do not create a new version.
+
+The header is ignored when `DEBUG=False`.
+
+Both rollback demonstration requests are included in the Postman collection and labelled `DEMO`.
+
+### Middleware Request Logs
+
+Start the Django development server:
+
+```bash
+python manage.py runserver
+```
+
+Watch the terminal for request logs.
+
+Example:
+
+```text
+[REQUEST] PUT /api/documents/<id>/ -> 200 (12.34 ms)
+```
+
+The middleware records:
+
+- HTTP method
+- Request path
+- Response status code
+- Request duration in milliseconds
+
+---
+
+## 10. Postman Collection
+
+Import the following file into Postman:
+
+`CollabDocs.postman_collection.json`
+
+Run the folders in this order:
+
+1. Users
+2. Workspaces
+3. Documents
+4. Comments
+5. Tags
+6. Audit Logs
+
+The Postman test scripts automatically save generated IDs in collection variables:
+
+- `aliceId`
+- `bobId`
+- `workspaceId`
+- `documentId`
+- `commentId`
+
+The collection uses Basic Authentication through the `username` and `password` variables.
+
+Set your actual local password in Postman before running requests. Do not publish real passwords or credentials.
+
+The default API base URL is:
+
+```text
+http://127.0.0.1:8000/api
+```
+
+Update the `baseUrl` collection variable if your server runs on a different address or port.
+
+---
+
+## 11. Project Structure
+
+```text
+CollabDocs/
+│
+├── collab/
+│   ├── migrations/
+│   ├── tests/
+│   ├── admin.py
+│   ├── apps.py
+│   ├── exceptions.py
+│   ├── middleware.py
+│   ├── models.py
+│   ├── permissions.py
+│   ├── serializers.py
+│   ├── signals.py
+│   ├── urls.py
+│   └── views.py
+│
+├── config/
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
+├── .env.example
+├── .gitignore
+├── CollabDocs.postman_collection.json
+├── manage.py
+├── README.md
+└── requirements.txt
+```
+
+---
+
+## 12. Technology Stack
+
+| Category | Technology |
+|---|---|
+| Programming Language | Python |
+| Backend Framework | Django |
+| API Framework | Django REST Framework |
+| Database | PostgreSQL |
+| Authentication | HTTP Basic Authentication |
+| API Testing | Postman |
+| Automated Testing | Django Test Framework |
+| Version Control | Git |
+| Repository Hosting | GitHub |
+
+---
+
+## 13. Testing
+
+The project includes 23 automated tests covering API behavior and important backend functionality.
+
+Run the complete test suite using:
+
+```bash
+python manage.py test
+```
+
+Expected result:
+
+```text
+Ran 23 tests
+
+OK
+```
+
+---
+
+## 14. Repository and Demo
+
+**GitHub Repository:**
+
+https://github.com/khushityaagi/CollabDocs
+
+**Demo Video:**
+
+Add your final project demonstration link here.
