@@ -479,6 +479,3 @@ OK
 
 https://github.com/khushityaagi/CollabDocs
 
-**Demo Video:**
-
-Add your final project demonstration link here.
