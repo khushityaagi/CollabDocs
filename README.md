@@ -4,7 +4,7 @@ API-only backend built with Django, Django REST Framework and PostgreSQL for wor
 
 **GitHub Repository:** https://github.com/khushityaagi/CollabDocs
 
-**Demo Video:** Add your Loom / Google Drive link here.
+**Demo Video:**  Google Drive link here.
 
 ---
 
