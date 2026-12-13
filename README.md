@@ -8,6 +8,8 @@ API-only backend built with Django, Django REST Framework and PostgreSQL for wor
 
 **Demo Video:** https://drive.google.com/file/d/1WRIxFpbZJAYwD7aak4ypSARdhSKTJfse/view?usp=sharing
 
+**Postman Collection:** [Download API Collection](https://github.com/khushityaagi/CollabDocs/blob/main/CollabDocs%20API%20-%20Submission.postman_collection.json)
+
 ---
 
 ## 1. Setup and Installation
