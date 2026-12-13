@@ -100,6 +100,7 @@ Configure the following variables in `.env`:
 | `DB_PASSWORD` | PostgreSQL password |
 | `DB_HOST` | Database host |
 | `DB_PORT` | Database port |
+| `DB_SSLMODE` | PostgreSQL SSL mode (`require` by default; `prefer` for local development if needed) |
 
 The `.env` file is excluded from Git using `.gitignore`. Never commit real database credentials or secret keys.
 
