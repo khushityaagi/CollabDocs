@@ -4,6 +4,8 @@ API-only backend built with Django, Django REST Framework and PostgreSQL for wor
 
 **GitHub Repository:** https://github.com/khushityaagi/CollabDocs
 
+**Live API:** https://collabdocs-ew36.onrender.com/api/
+
 **Demo Video:** https://drive.google.com/file/d/1WRIxFpbZJAYwD7aak4ypSARdhSKTJfse/view?usp=sharing
 
 ---
@@ -455,7 +457,7 @@ CollabDocs/
 
 ## 13. Testing
 
-The project includes 23 automated tests covering API behavior and important backend functionality.
+The project includes 24 automated tests covering API behavior and important backend functionality.
 
 Run the complete test suite using:
 
