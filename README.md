@@ -469,7 +469,7 @@ python manage.py test
 Expected result:
 
 ```text
-Ran 23 tests
+Ran 24 tests
 
 OK
 ```
