@@ -472,13 +472,4 @@ Expected result:
 Ran 24 tests
 
 OK
-```
-
----
-
-## 14. Repository and Demo
-
-**GitHub Repository:**
-
-https://github.com/khushityaagi/CollabDocs
 
