@@ -1,0 +1,1285 @@
+{
+  "auth": {
+    "type": "basic"
+  },
+  "info": {
+    "_collection_link": "https://go.postman.co/collection/58529994-94236184-b3a1-4316-a458-6ce041b03e94?source=collection_link",
+    "_exporter_id": "58529994",
+    "_postman_id": "94236184-b3a1-4316-a458-6ce041b03e94",
+    "name": "CollabDocs API - Submission",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01-Register User",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"username\": \"KT\",\r\n    \"email\": \"khushityagi147@gmail.com\",\r\n    \"password\": \"CPassword123!\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "users",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/users/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02-Create Workspace",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"name\": \"My First Workspace\",\r\n    \"description\": \"CollabDocs project workspace\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "workspaces",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/workspaces/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03-Verify Workspace Members",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "workspaces",
+            "59c69817-ce3b-4032-a1fc-2061e1eefb9d",
+            "members",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/workspaces/59c69817-ce3b-4032-a1fc-2061e1eefb9d/members/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04-Create Document",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"workspace\": \"59c69817-ce3b-4032-a1fc-2061e1eefb9d\",\r\n  \"title\": \"My First Document\",\r\n  \"content\": \"This is my first CollabDocs document.\",\r\n  \"status\": \"draft\"\r\n}\r\n"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "documents",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/documents/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05-Verify Document Versions",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "documents",
+            "3863c8ea-f6d6-43af-b1ea-664e8100f8ba",
+            "versions",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/documents/3863c8ea-f6d6-43af-b1ea-664e8100f8ba/versions/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "06 - Verify Audit Logs",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "audit-logs",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/audit-logs/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "07-Create Comment",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"document\": \"3863c8ea-f6d6-43af-b1ea-664e8100f8ba\",\r\n  \"content\": \"This is my first comment on CollabDocs.\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "comments",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/comments/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "08 - Reply to Comment",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"document\": \"3863c8ea-f6d6-43af-b1ea-664e8100f8ba\",\r\n  \"content\": \"This is a reply to my first comment.\",\r\n  \"parent\": \"7cfc7075-9f21-44aa-b7a8-15843f1e4ecd\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "comments",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/comments/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "09 - Add Document Tags",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"tags\": [\"backend\", \"django\", \"python\"]\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "documents",
+            "3863c8ea-f6d6-43af-b1ea-664e8100f8ba",
+            "tags",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/documents/3863c8ea-f6d6-43af-b1ea-664e8100f8ba/tags/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10 - Verify Document Tags",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "documents",
+            "3863c8ea-f6d6-43af-b1ea-664e8100f8ba",
+            "tags",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/documents/3863c8ea-f6d6-43af-b1ea-664e8100f8ba/tags/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "11 - Workspace Statistics",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "workspaces",
+            "59c69817-ce3b-4032-a1fc-2061e1eefb9d",
+            "stats",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/workspaces/59c69817-ce3b-4032-a1fc-2061e1eefb9d/stats/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "12 - Document Summary",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "documents",
+            "3863c8ea-f6d6-43af-b1ea-664e8100f8ba",
+            "summary",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/documents/3863c8ea-f6d6-43af-b1ea-664e8100f8ba/summary/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "13 - Update Document",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"title\": \"My First Document - Updated\",\r\n  \"content\": \"Updated content for testing document versioning.\"\r\n}"
+        },
+        "header": [],
+        "method": "PATCH",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "documents",
+            "3863c8ea-f6d6-43af-b1ea-664e8100f8ba",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/documents/3863c8ea-f6d6-43af-b1ea-664e8100f8ba/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "14 - Verify Updated Versions",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "documents",
+            "3863c8ea-f6d6-43af-b1ea-664e8100f8ba",
+            "versions",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/documents/3863c8ea-f6d6-43af-b1ea-664e8100f8ba/versions/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "15 - Verify Update Audit Log",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"action\": \"updated\",\r\n  \"model_name\": \"Document\",\r\n  \"object_id\": \"3863c8ea-f6d6-43af-b1ea-664e8100f8ba\"\r\n}"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "audit-logs",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/audit-logs/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "16 - Filter Documents",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "documents",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "query": [
+            {
+              "key": "status",
+              "value": "draft"
+            }
+          ],
+          "raw": "http://127.0.0.1:8000/api/documents/?status=draft"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "17 - Search Documents",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "documents",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "query": [
+            {
+              "key": "search",
+              "value": "First"
+            }
+          ],
+          "raw": "http://127.0.0.1:8000/api/documents/?search=First"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "18 - Register Editor User",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"username\": \"editor_test\",\r\n  \"email\": \"editor_test@example.com\",\r\n  \"first_name\": \"Editor\",\r\n  \"last_name\": \"Test\",\r\n  \"password\": \"EditorTest@2026\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "users",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/users/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "19 - Add Editor to Workspace",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"user\": \"07fc5c99-5959-499d-80df-e7705c9d920b\",\r\n  \"role\": \"editor\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "workspaces",
+            "59c69817-ce3b-4032-a1fc-2061e1eefb9d",
+            "members",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/workspaces/59c69817-ce3b-4032-a1fc-2061e1eefb9d/members/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "20 - Register Viewer User",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"username\": \"viewer_test\",\r\n  \"email\": \"viewer_test@example.com\",\r\n  \"first_name\": \"Viewer\",\r\n  \"last_name\": \"Test\",\r\n  \"password\": \"ViewerTest@2026\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "users",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/users/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "21 - Add Viewer to Workspace",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"user\": \"6ed76a27-061b-459b-af23-28472acf5885\",\r\n  \"role\": \"viewer\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "workspaces",
+            "59c69817-ce3b-4032-a1fc-2061e1eefb9d",
+            "members",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/workspaces/59c69817-ce3b-4032-a1fc-2061e1eefb9d/members/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "22 - Editor Update Document",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "editor_test"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_19mj}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"title\": \"Editor Permission Test\"\r\n}"
+        },
+        "header": [],
+        "method": "PATCH",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "documents",
+            "3863c8ea-f6d6-43af-b1ea-664e8100f8ba",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/documents/3863c8ea-f6d6-43af-b1ea-664e8100f8ba/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "23 - Viewer Update Document (403 Test)",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "viewer_test"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0vcl}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"title\": \"Viewer Should Not Edit\"\r\n}"
+        },
+        "header": [],
+        "method": "PATCH",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "documents",
+            "3863c8ea-f6d6-43af-b1ea-664e8100f8ba",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/documents/3863c8ea-f6d6-43af-b1ea-664e8100f8ba/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "24 - Viewer Read Document",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "25 - Viewer Create Comment",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "viewer_test"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0vcl}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"document\": \"3863c8ea-f6d6-43af-b1ea-664e8100f8ba\",\r\n  \"content\": \"Comment added by workspace viewer.\",\r\n  \"parent\": null\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "comments",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/comments/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "26 - Editor Add Member (403 Test)",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "27 - Duplicate Member (409 Test)",
+      "request": {
+        "auth": {
+          "basic": [
+            {
+              "key": "username",
+              "type": "string",
+              "value": "KT"
+            },
+            {
+              "key": "password",
+              "type": "string",
+              "value": "{{auth_password_0hbq}}"
+            }
+          ],
+          "type": "basic"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"user\": \"07fc5c99-5959-499d-80df-e7705c9d920b\",\r\n  \"role\": \"editor\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "path": [
+            "api",
+            "workspaces",
+            "59c69817-ce3b-4032-a1fc-2061e1eefb9d",
+            "members",
+            ""
+          ],
+          "port": "8000",
+          "protocol": "http",
+          "raw": "http://127.0.0.1:8000/api/workspaces/59c69817-ce3b-4032-a1fc-2061e1eefb9d/members/"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "28 - Document Transaction Rollback Test",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "29 - Verify Document Rollback",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "30 - Verify Rollback Versions",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "31 - Middleware Logging Test",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "32 - Verify Comment Detail",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ]
+}
